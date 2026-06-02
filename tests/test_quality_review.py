@@ -23,3 +23,11 @@ def test_parse_cwd_from_hook_input():
     assert qr.parse_cwd('{"cwd": "/tmp/proj"}') == "/tmp/proj"
     assert qr.parse_cwd("not json") is None
     assert qr.parse_cwd("{}") is None
+
+def test_in_git_repo(monkeypatch):
+    class R:
+        def __init__(self, rc, out): self.returncode=rc; self.stdout=out
+    monkeypatch.setattr(qr.subprocess, "run", lambda *a, **k: R(0, "true\n"))
+    assert qr.in_git_repo("/x") is True
+    monkeypatch.setattr(qr.subprocess, "run", lambda *a, **k: R(128, ""))
+    assert qr.in_git_repo("/x") is False

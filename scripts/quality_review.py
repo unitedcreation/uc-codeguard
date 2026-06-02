@@ -19,6 +19,16 @@ def parse_cwd(stdin_text):
     cwd = data.get("cwd") if isinstance(data, dict) else None
     return cwd or None
 
+def in_git_repo(cwd):
+    try:
+        out = subprocess.run(
+            ["git", "rev-parse", "--is-inside-work-tree"],
+            cwd=cwd, capture_output=True, text=True, timeout=10
+        )
+        return out.returncode == 0 and out.stdout.strip() == "true"
+    except (OSError, subprocess.SubprocessError):
+        return False
+
 def claude_available():
     return shutil.which("claude") is not None
 
@@ -55,7 +65,7 @@ def main():
         log("disabled via UC_QUALITY_REVIEW=0"); return 0
     stdin_text = sys.stdin.read() if not sys.stdin.isatty() else ""
     cwd = parse_cwd(stdin_text) or os.getcwd()
-    if not os.path.isdir(os.path.join(cwd, ".git")):
+    if not in_git_repo(cwd):
         log(f"no git repo at {cwd}, skip"); return 0
     if not claude_available():
         log("claude CLI not found, skip"); return 0
