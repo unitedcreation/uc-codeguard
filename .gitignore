@@ -1,0 +1,3 @@
+.security-audit-state.json
+*.log
+.DS_Store
