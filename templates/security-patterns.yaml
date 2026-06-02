@@ -1,0 +1,5 @@
+# security-patterns.yaml — uc-codeguard Layer 2 rule file.
+# PLACEHOLDER — real content added in Task 7.
+# This file is copied into .claude/ by uc-secure-init.sh.
+version: 1
+patterns: []
