@@ -29,4 +29,16 @@ git add env.js; git commit -qm "env"
 "$SCAN" "HEAD~1..HEAD" >/dev/null 2>&1; rc=$?
 assert_eq "$rc" "0" "process.env not flagged"
 
+# Real AWS key that contains "EXAMPLE" substring -> must still exit 1
+echo 'const awsKey = "AKIAJ5QPCPXHQL7BUVWQ";' > awskey.js
+git add awskey.js; git commit -qm "aws-key"
+"$SCAN" "HEAD~1..HEAD" >/dev/null 2>&1; rc=$?
+assert_eq "$rc" "1" "real AWS key with no 'example' substring blocks"
+
+# PEM private key header -> exit 1
+echo '-----BEGIN RSA PRIVATE KEY-----' > privkey.pem
+git add privkey.pem; git commit -qm "privkey"
+"$SCAN" "HEAD~1..HEAD" >/dev/null 2>&1; rc=$?
+assert_eq "$rc" "1" "RSA private key header blocks"
+
 echo "ALL PASS"

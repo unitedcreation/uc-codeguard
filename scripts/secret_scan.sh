@@ -26,12 +26,12 @@ generic_secret_assignment|(password|passwd|pwd|secret|api[_-]?key|access[_-]?tok
 '
 
 # Excludes that mark obvious placeholders / env references.
-EXCLUDE='process\.env|import\.meta\.env|os\.environ|getenv|your_|YOUR_|xxx|XXX|changeme|CHANGEME|example|EXAMPLE|placeholder|<[^>]+>'
+EXCLUDE='process\.env|import\.meta\.env|os\.environ|getenv|your_|YOUR_|xxx|XXX|changeme|CHANGEME|\bexample\b|\bEXAMPLE\b|placeholder|<[^>]+>'
 
 FOUND=0
 while IFS='|' read -r name regex; do
   [ -z "$name" ] && continue
-  HITS="$(printf '%s\n' "$ADDED" | grep -E "$regex" | grep -Ev "$EXCLUDE")" || true
+  HITS="$(printf '%s\n' "$ADDED" | grep -E -- "$regex" | grep -Ev -- "$EXCLUDE")" || true
   if [ -n "$HITS" ]; then
     echo "secret_scan: possible leaked secret ($name)" >&2
     printf '%s\n' "$HITS" | sed 's/^/  > /' >&2
