@@ -1,0 +1,11 @@
+{
+  "name": "uc-codeguard",
+  "owner": { "name": "United Creation" },
+  "plugins": [
+    {
+      "name": "uc-codeguard",
+      "source": "./",
+      "description": "Hard pre-push secret gate + in-session dead-code/quality review."
+    }
+  ]
+}

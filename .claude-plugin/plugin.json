@@ -1,0 +1,6 @@
+{
+  "name": "uc-codeguard",
+  "version": "0.1.0",
+  "description": "Hard pre-push secret gate + in-session dead-code/quality review. Complements the official security-guidance plugin.",
+  "author": { "name": "United Creation", "url": "https://unitedcreation.de" }
+}

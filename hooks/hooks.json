@@ -1,0 +1,15 @@
+{
+  "description": "uc-codeguard Stop hook — in-session quality review",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/quality_review.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

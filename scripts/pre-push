@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# scripts/pre-push — uc-codeguard hard gate. Installed into .git/hooks/pre-push.
+# UC_CODEGUARD_DIR is substituted to the plugin path at install time.
+set -u
+UC_DIR="${UC_CODEGUARD_DIR:-__UC_CODEGUARD_DIR__}"
+SCAN="$UC_DIR/scripts/secret_scan.sh"
+ZERO="0000000000000000000000000000000000000000"
+EMPTY_TREE="4b825dc642cb6eb9a060e54bf8d69288fbee4904"
+
+if [ ! -f "$SCAN" ]; then
+  echo "uc-codeguard: secret_scan.sh not found at $SCAN — skipping gate" >&2
+  exit 0
+fi
+
+STATUS=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -z "${local_sha:-}" ] && continue
+  [ "$local_sha" = "$ZERO" ] && continue        # branch deletion
+  if [ "$remote_sha" = "$ZERO" ]; then
+    RANGE="$EMPTY_TREE..$local_sha"             # new branch: scan all pushed content
+  else
+    RANGE="$remote_sha..$local_sha"
+  fi
+  bash "$SCAN" "$RANGE" || STATUS=1
+done
+exit "$STATUS"
