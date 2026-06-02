@@ -3,6 +3,8 @@
 Ein Claude-Code-Plugin, das den offiziellen `security-guidance`-Plugin **ergänzt** — kein Ersatz.
 Drei gezielte Lücken werden gefüllt: ein harter Push-Türsteher, ein In-Session-Qualitätsreview und vorbereitete UC-Regeldateien.
 
+> 📘 **Komplette Schritt-für-Schritt-Anleitung (inkl. Installation des offiziellen `security-guidance`-Plugins):** [INSTALLATION.md](INSTALLATION.md) — empfohlener Einstieg, auch für Nicht-Entwickler.
+
 ---
 
 ## Was ist uc-codeguard?
