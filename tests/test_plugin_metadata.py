@@ -26,3 +26,14 @@ def test_hooks_register_stop():
     cmd = json.dumps(data["hooks"]["Stop"])
     assert "quality_review.py" in cmd
     assert "CLAUDE_PLUGIN_ROOT" in cmd
+
+def test_templates_present_and_nonempty():
+    for rel in ("templates/security-patterns.yaml", "templates/claude-security-guidance.md"):
+        with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+            assert f.read().strip(), f"{rel} empty"
+
+def test_patterns_yaml_has_patterns_key():
+    with open(os.path.join(ROOT, "templates/security-patterns.yaml"), encoding="utf-8") as f:
+        text = f.read()
+    assert "patterns:" in text
+    assert "rule_name:" in text

@@ -1,5 +1,16 @@
-# security-patterns.yaml — uc-codeguard Layer 2 rule file.
-# PLACEHOLDER — real content added in Task 7.
-# This file is copied into .claude/ by uc-secure-init.sh.
-version: 1
-patterns: []
+# uc-codeguard — UC-spezifische Per-Edit-Muster für das offizielle security-guidance-Plugin.
+# Liegt nach /uc-secure-init unter .claude/security-patterns.yaml.
+patterns:
+  - rule_name: vercel_or_generic_secret_inline
+    regex: "(SECRET|TOKEN|API[_-]?KEY|PASSWORD)\\s*[:=]\\s*['\"][^'\"]{8,}['\"]"
+    reminder: "Hardcodiertes Secret. Aus Vercel-/Supabase-Env laden, nicht inline."
+  - rule_name: supabase_service_role
+    substrings: ["service_role", "SUPABASE_SERVICE_ROLE_KEY"]
+    reminder: "Supabase service_role-Key nie im Client-Code verwenden."
+  - rule_name: wp_config_constant
+    regex: "define\\(\\s*['\"](DB_PASSWORD|AUTH_KEY|SECURE_AUTH_KEY)['\"]"
+    paths: ["**/wp-config*.php"]
+    reminder: "wp-config-Secrets gehören nicht ins Repo."
+  - rule_name: next_public_secret_leak
+    regex: "NEXT_PUBLIC_[A-Z_]*(SECRET|KEY|TOKEN|PASSWORD)"
+    reminder: "NEXT_PUBLIC_* ist im Browser sichtbar — keine Secrets so benennen."
