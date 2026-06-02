@@ -58,6 +58,9 @@ def run_review(prompt):
     proc = subprocess.run(
         ["claude", "-p", prompt], capture_output=True, text=True, timeout=180
     )
+    if proc.returncode != 0:
+        log(f"claude review exited {proc.returncode}: {proc.stderr.strip()[:200]}")
+        return ""
     return proc.stdout.strip()
 
 def main():

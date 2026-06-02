@@ -58,6 +58,7 @@ for f in security-patterns.yaml claude-security-guidance.md; do
 done
 
 # 3) Ensure transient state file is gitignored.
+# .security-audit-state.json is written by the official security-guidance plugin, not by uc-codeguard
 touch .gitignore
 grep -q '\.security-audit-state\.json' .gitignore 2>/dev/null || \
   printf '\n# uc-codeguard transient\n.security-audit-state.json\n' >> .gitignore

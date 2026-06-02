@@ -32,7 +32,7 @@ generic_secret_assignment|(password|passwd|pwd|secret|api[_-]?key|access[_-]?tok
 '
 
 # Excludes that mark obvious placeholders / env references.
-EXCLUDE='process\.env|import\.meta\.env|os\.environ|getenv|your_|YOUR_|\bxxx\b|\bXXX\b|changeme|CHANGEME|\bexample\b|\bEXAMPLE\b|placeholder|<[^>]+>'
+EXCLUDE='process\.env|import\.meta\.env|os\.environ|getenv|your_|\bYOUR_|\bxxx\b|\bXXX\b|changeme|CHANGEME|\bexample\b|\bEXAMPLE\b|\bplaceholder\b|<[^>]+>'
 
 FOUND=0
 while IFS='|' read -r name regex; do

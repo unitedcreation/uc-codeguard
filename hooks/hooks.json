@@ -1,4 +1,5 @@
 {
+  "description": "uc-codeguard Stop hook — in-session quality review",
   "hooks": {
     "Stop": [
       {

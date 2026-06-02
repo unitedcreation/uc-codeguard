@@ -66,4 +66,11 @@ git add pw.js; git commit -qm "password"
 "$SCAN" "HEAD~1..HEAD" >/dev/null 2>&1; rc=$?
 assert_eq "$rc" "1" "generic_secret_assignment (password) blocks"
 
+# "placeholder" as substring inside a larger token must still be flagged (exit 1)
+# e.g. "notaplaceholder99" is NOT the standalone word "placeholder"
+echo 'const password = "notaplaceholder99";' > pw2.js
+git add pw2.js; git commit -qm "placeholder-substring"
+"$SCAN" "HEAD~1..HEAD" >/dev/null 2>&1; rc=$?
+assert_eq "$rc" "1" "placeholder-substring still blocks (not a standalone placeholder)"
+
 echo "ALL PASS"

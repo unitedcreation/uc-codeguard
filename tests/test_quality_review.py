@@ -31,3 +31,9 @@ def test_in_git_repo(monkeypatch):
     assert qr.in_git_repo("/x") is True
     monkeypatch.setattr(qr.subprocess, "run", lambda *a, **k: R(128, ""))
     assert qr.in_git_repo("/x") is False
+
+def test_run_review_returns_empty_on_nonzero_returncode(monkeypatch):
+    class R:
+        def __init__(self): self.returncode=1; self.stdout="garbage"; self.stderr="boom"
+    monkeypatch.setattr(qr.subprocess, "run", lambda *a, **k: R())
+    assert qr.run_review("x") == ""

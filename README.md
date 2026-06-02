@@ -185,6 +185,15 @@ Logs prüfen: `~/.claude/uc-codeguard.log`. Häufige Ursachen:
 **Ebene 3 wurde nicht installiert:**
 `/uc-secure-init` braucht ein git-Repository. `git init` ausführen, dann nochmal `/uc-secure-init` aufrufen.
 
+**Pre-push-Hook manuell installiert (ohne `/uc-secure-init`):**
+Wenn der pre-push-Hook manuell kopiert wurde, muss die Umgebungsvariable `UC_CODEGUARD_DIR` auf das Plugin-Verzeichnis zeigen, damit der Hook `secret_scan.sh` findet. Beispiel:
+
+```bash
+export UC_CODEGUARD_DIR="/pfad/zum/uc-codeguard"
+```
+
+In der Shell-Konfigurationsdatei (`.zshrc`, `.bashrc`) eintragen, damit die Variable dauerhaft gesetzt ist.
+
 **Plugin-Installation schlägt fehl:**
 Sicherstellen, dass der Marketplace-Eintrag vorhanden ist (`/plugin marketplace list`) und der Repo-Name korrekt ist.
 
