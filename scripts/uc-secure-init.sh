@@ -10,11 +10,21 @@ if ! git rev-parse --git-dir >/dev/null 2>&1; then
   echo "Layers 1+2 still work; run this again inside a git repo to add the gate." >&2
   exit 1
 fi
+
+# Preflight: verify PLUGIN_DIR contains all required files before doing any work.
+for required in "scripts/pre-push" "templates/security-patterns.yaml" "templates/claude-security-guidance.md"; do
+  if [ ! -f "$PLUGIN_DIR/$required" ]; then
+    echo "uc-secure-init: PLUGIN_DIR looks wrong — missing $required under '$PLUGIN_DIR'" >&2
+    exit 2
+  fi
+done
+
 GITDIR="$(git rev-parse --git-dir)"
 HOOK="$GITDIR/hooks/pre-push"
 
 # 1) Build the hook body with the plugin dir substituted.
 TMP_HOOK="$(mktemp)"
+trap 'rm -f "$TMP_HOOK"' EXIT
 sed "s#__UC_CODEGUARD_DIR__#$PLUGIN_DIR#g" "$PLUGIN_DIR/scripts/pre-push" > "$TMP_HOOK"
 
 if [ ! -f "$HOOK" ]; then
@@ -32,7 +42,6 @@ else
   echo "uc-secure-init: pre-push gate appended to existing hook at $HOOK"
 fi
 chmod +x "$HOOK"
-rm -f "$TMP_HOOK"
 
 # 2) Copy template rule files into .claude/ without overwriting.
 mkdir -p .claude
