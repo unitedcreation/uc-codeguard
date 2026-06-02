@@ -19,3 +19,10 @@ def test_marketplace_lists_plugin():
     assert "uc-codeguard" in names
     src = next(p["source"] for p in data["plugins"] if p["name"] == "uc-codeguard")
     assert src in ("./", ".")
+
+def test_hooks_register_stop():
+    data = _load("hooks/hooks.json")
+    assert "Stop" in data["hooks"]
+    cmd = json.dumps(data["hooks"]["Stop"])
+    assert "quality_review.py" in cmd
+    assert "CLAUDE_PLUGIN_ROOT" in cmd
