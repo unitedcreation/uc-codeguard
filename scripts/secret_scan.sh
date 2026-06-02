@@ -9,6 +9,12 @@ if ! git rev-parse --git-dir >/dev/null 2>&1; then
   exit 2
 fi
 
+if ! git rev-parse "$RANGE" >/dev/null 2>&1; then
+  echo "secret_scan: invalid git range '$RANGE'" >&2
+  exit 2
+fi
+
+# NOTE: binary files are not scanned (text-diff approach).
 # Added lines only (strip the leading '+', skip the +++ file header).
 ADDED="$(git diff "$RANGE" 2>/dev/null | grep -E '^\+' | grep -Ev '^\+\+\+')" || true
 
@@ -26,7 +32,7 @@ generic_secret_assignment|(password|passwd|pwd|secret|api[_-]?key|access[_-]?tok
 '
 
 # Excludes that mark obvious placeholders / env references.
-EXCLUDE='process\.env|import\.meta\.env|os\.environ|getenv|your_|YOUR_|xxx|XXX|changeme|CHANGEME|\bexample\b|\bEXAMPLE\b|placeholder|<[^>]+>'
+EXCLUDE='process\.env|import\.meta\.env|os\.environ|getenv|your_|YOUR_|\bxxx\b|\bXXX\b|changeme|CHANGEME|\bexample\b|\bEXAMPLE\b|placeholder|<[^>]+>'
 
 FOUND=0
 while IFS='|' read -r name regex; do

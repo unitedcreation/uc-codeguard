@@ -23,11 +23,12 @@ git add app.js; git commit -qm "leak"
 "$SCAN" "HEAD~1..HEAD" >/dev/null 2>&1; rc=$?
 assert_eq "$rc" "1" "stripe key blocks"
 
-# Placeholder env -> exit 0
-echo 'const k = process.env.STRIPE_KEY;' > env.js
+# process.env value excluded -> exit 0
+# This line matches generic_secret_assignment but must be suppressed by the process.env exclude.
+echo 'const api_key = "process.env.MY_KEY";' > env.js
 git add env.js; git commit -qm "env"
 "$SCAN" "HEAD~1..HEAD" >/dev/null 2>&1; rc=$?
-assert_eq "$rc" "0" "process.env not flagged"
+assert_eq "$rc" "0" "process.env value excluded"
 
 # Real AWS key that contains "EXAMPLE" substring -> must still exit 1
 echo 'const awsKey = "AKIAJ5QPCPXHQL7BUVWQ";' > awskey.js
@@ -40,5 +41,29 @@ echo '-----BEGIN RSA PRIVATE KEY-----' > privkey.pem
 git add privkey.pem; git commit -qm "privkey"
 "$SCAN" "HEAD~1..HEAD" >/dev/null 2>&1; rc=$?
 assert_eq "$rc" "1" "RSA private key header blocks"
+
+# google_api_key -> exit 1  (AIza + 35 alphanumeric/underscore/hyphen chars)
+echo 'const key = "AIzaSyAabcdefghijklmnopqrstuvwxyz0123456";' > gkey.js
+git add gkey.js; git commit -qm "gkey"
+"$SCAN" "HEAD~1..HEAD" >/dev/null 2>&1; rc=$?
+assert_eq "$rc" "1" "google_api_key blocks"
+
+# github_token -> exit 1  (ghp_ + 36 alphanumeric chars)
+echo 'const tok = "ghp_0123456789abcdefghijklmnopqrstuvwx";' > ghtoken.js
+git add ghtoken.js; git commit -qm "ghtoken"
+"$SCAN" "HEAD~1..HEAD" >/dev/null 2>&1; rc=$?
+assert_eq "$rc" "1" "github_token blocks"
+
+# slack_token -> exit 1  (xoxb- + segments of alphanumeric chars)
+echo 'const slack = "xoxb-123456789012-abcdefghijklmnop";' > slack.js
+git add slack.js; git commit -qm "slack"
+"$SCAN" "HEAD~1..HEAD" >/dev/null 2>&1; rc=$?
+assert_eq "$rc" "1" "slack_token blocks"
+
+# generic_secret_assignment (password) -> exit 1
+echo 'const password = "s3cr3tValue99";' > pw.js
+git add pw.js; git commit -qm "password"
+"$SCAN" "HEAD~1..HEAD" >/dev/null 2>&1; rc=$?
+assert_eq "$rc" "1" "generic_secret_assignment (password) blocks"
 
 echo "ALL PASS"
