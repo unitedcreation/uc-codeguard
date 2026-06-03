@@ -1,5 +1,7 @@
 # uc-codeguard
 
+**uc-codeguard ist ein Sicherheits- und Qualitäts-Plugin für Claude Code: Es verhindert, dass Geheimnisse wie API-Keys oder Passwörter versehentlich nach GitHub gepusht werden, und prüft den geschriebenen Code zusätzlich auf Schwachstellen und unsaubere Stellen.**
+
 Ein Claude-Code-Plugin, das den offiziellen `security-guidance`-Plugin **ergänzt** — kein Ersatz.
 Drei gezielte Lücken werden gefüllt: ein harter Push-Türsteher, ein In-Session-Qualitätsreview und vorbereitete UC-Regeldateien.
 

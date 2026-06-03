@@ -1,5 +1,7 @@
 # uc-codeguard – Komplette Installations- & Verwendungsanleitung
 
+**uc-codeguard ist ein Sicherheits- und Qualitäts-Plugin für Claude Code: Es verhindert, dass Geheimnisse wie API-Keys oder Passwörter versehentlich nach GitHub gepusht werden, und prüft den geschriebenen Code zusätzlich auf Schwachstellen und unsaubere Stellen.**
+
 Diese Anleitung führt dich **von null bis „läuft"** – inklusive des offiziellen
 Claude-`security-guidance`-Plugins, auf dem uc-codeguard aufbaut. Sie ist
 bewusst Schritt für Schritt geschrieben, auch für Nicht-Entwickler.
